@@ -195,8 +195,8 @@ public class DemoWhileDos
      */
     public  boolean esPrimoV1(int numero)
     {
-        
-         return true;
+
+        return contarDivisores(numero) == 0;
 
     }
 
@@ -205,8 +205,18 @@ public class DemoWhileDos
      */
     public int contarDivisores(int numero)
     {
+        //No cuento el 1 como divisor. Empezamos comprobando el 2
+        int pruebaDivisor = 2;
+        int cantidadDivisores = 0;
+
+        while(pruebaDivisor <= numero / 2){
+            if(numero % pruebaDivisor == 0){
+                cantidadDivisores++;
+            }
+            pruebaDivisor++;
+        }
          
-         return 0;
+         return cantidadDivisores;
     }
 
    
@@ -285,8 +295,12 @@ public class DemoWhileDos
         System.out.printf("Suma de divisores de %d: %d", n, demo.sumarDivisores(n));
         System.out.println();*/
 
-        int num = 4234;
+        /*int num = 4234;
         System.out.printf("Suma digitos de %d: %d", num, demo.sumarDigitos(num));
+        System.out.println();*/
+
+        int num = 727;
+        System.out.printf("Es primo el número %d: %b", num, demo.esPrimoV1(num));
         System.out.println();
 
 
